@@ -7,10 +7,10 @@ import org.springframework.stereotype.Service;
 @Service
 @AllArgsConstructor
 public class AdditionService {
-    private final AdditionValidator additionValidator;
+  private final AdditionValidator additionValidator;
 
-    public int addition(Integer a, Integer b) {
-        additionValidator.validator(a, b);
-        return a + b;
-    }
+  public int addition(Integer a, Integer b) {
+    additionValidator.validator(a, b);
+    return a + b;
+  }
 }

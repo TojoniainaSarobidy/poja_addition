@@ -7,10 +7,10 @@ import org.springframework.stereotype.Service;
 @Service
 @AllArgsConstructor
 public class MultiplicationService {
-    private final MultiplicationValidator multiplicationValidator;
+  private final MultiplicationValidator multiplicationValidator;
 
-    public int multiplication(Integer a, Integer b) {
-        multiplicationValidator.validate(a, b);
-        return a * b;
-    }
+  public int multiplication(Integer a, Integer b) {
+    multiplicationValidator.validate(a, b);
+    return a * b;
+  }
 }

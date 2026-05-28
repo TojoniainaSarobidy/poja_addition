@@ -7,10 +7,10 @@ import org.springframework.stereotype.Service;
 @Service
 @AllArgsConstructor
 public class DivisionService {
-    private final DivisionValidator divisionValidator;
+  private final DivisionValidator divisionValidator;
 
-    public int division(Integer a, Integer b) {
-        divisionValidator.validate(a, b);
-        return a / b;
-    }
+  public int division(Integer a, Integer b) {
+    divisionValidator.validate(a, b);
+    return a / b;
+  }
 }

@@ -12,21 +12,21 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @AllArgsConstructor
 public class AdditionController {
-    private final AdditionService additionService;
+  private final AdditionService additionService;
 
-    @GetMapping(value = "/add")
-    public ResponseEntity<?> addition(@RequestParam(value = "a", required = false) Integer a, @RequestParam(value = "b", required = false) Integer b) {
-        try {
-            int result = additionService.addition(a, b);
-            return ResponseEntity
-                    .status(HttpStatus.OK)
-                    .header("Content-Type", "application/json")
-                    .body(result);
-        } catch (BadRequestException e) {
-            return ResponseEntity
-                    .status(HttpStatus.BAD_REQUEST)
-                    .header("Content-Type", "text/plain")
-                    .body(e.getMessage());
-        }
+  @GetMapping(value = "/add")
+  public ResponseEntity<?> addition(
+      @RequestParam(value = "a", required = false) Integer a,
+      @RequestParam(value = "b", required = false) Integer b) {
+    try {
+      int result = additionService.addition(a, b);
+      return ResponseEntity.status(HttpStatus.OK)
+          .header("Content-Type", "application/json")
+          .body(result);
+    } catch (BadRequestException e) {
+      return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+          .header("Content-Type", "text/plain")
+          .body(e.getMessage());
     }
+  }
 }
